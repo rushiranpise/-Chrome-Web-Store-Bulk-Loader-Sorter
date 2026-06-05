@@ -29,7 +29,7 @@ A bookmarklet that automatically loads **all** extensions from any Chrome Web St
 If you want a different sort, change the `SORT_BY` variable.
 
 ```javascript
-javascript:void%20function(){javascript:(function(){function%20a(){for(let%20a%20of%20e){let%20c=[...document.querySelectorAll(%22button,a,[role='button']%22)].find(b=%3Eb.innerText%3F.trim().toLowerCase()===a%26%26!b.disabled%26%26null!==b.offsetParent);if(c)return%20c}return%20null}function%20b(a){let%20b=a.innerText,c=b.split(%22\n%22).filter(a=%3E0%3Ca.trim().length),d=c[0]||%22%22,e=b.match(/\b\d+\.\d+\b/),f=e%3FparseFloat(e[0]):0,g=b.match(/[Bb]y\s+(.+)/),h=g%3Fg[1].trim():%22%22,i=b.includes(%22Featured%22);return{title:d,rating:f,author:h,isFeatured:i,tile:a}}function%20c(){console.log(%22\uD83D\uDD01%20Processing%20extensions...%22);let%20a=[...document.querySelectorAll(%22div.Cb7Kte%22)];if(!a.length)return%20void%20console.warn(%22No%20tiles%20found%22);let%20c=a.map(b);c.sort((c,a)=%3Ec.isFeatured===a.isFeatured%3Fa.rating-c.rating:a.isFeatured-c.isFeatured),console.table(c.map(a=%3E({Title:a.title.substring(0,40),Rating:a.rating,Author:a.author.substring(0,30),Featured:a.isFeatured})));let%20e=a[0].parentNode;c.forEach(a=%3Ee.appendChild(a.tile)),console.log(`%25c✅%20Sorted%20${c.length}%20extensions%20by%20${d}.`,`color:green`)}const%20d=%22featured+rating%22;if(window._autoLoadMore)return%20clearInterval(window._autoLoadMore),delete%20window._autoLoadMore,void%20console.log(%22%25c\uD83D\uDED1%20Stopped%22,%22color:orange%22);console.log(`%25c🚀%20Auto-load%20started%20–%20will%20sort%20by%20${%22featured+rating%22}%20after%20loading%20all`,`color:green;font-weight:bold`);const%20e=[%22load%20more%22,%22show%20more%22,%22view%20more%22,%22more%22,%22see%20more%22,%22\u52A0\u8F7D\u66F4\u591A%22];let%20f=0;window._autoLoadMore=setInterval(()=%3E{let%20b=a();return%20b%3Fvoid(f=0,b.click(),console.log(%22\uD83D\uDDB1\uFE0F%20Clicked%20'Load%20more'%22)):(f++,void(4%3C=f%26%26(clearInterval(window._autoLoadMore),delete%20window._autoLoadMore,c())))},2e3)})()}();
+javascript:void%20function(){javascript:(function(){function%20a(){for(let%20a%20of%20e){let%20c=[...document.querySelectorAll(%22button,a,[role='button']%22)].find(b=%3Eb.innerText%3F.trim().toLowerCase()===a%26%26!b.disabled%26%26null!==b.offsetParent);if(c)return%20c}return%20null}function%20b(a){let%20b=a.innerText,c=b.split(%22\n%22).filter(a=%3E0%3Ca.trim().length),d=c[0]||%22%22,e=b.match(/\b\d+\.\d+\b/),f=e%3FparseFloat(e[0]):0,g=b.match(/[Bb]y\s+(.+)/),h=g%3Fg[1].trim():%22%22,i=b.includes(%22Featured%22);return{title:d,rating:f,author:h,isFeatured:i,tile:a}}function%20c(){console.log(%22\uD83D\uDD01%20Processing%20extensions...%22);let%20a=[...document.querySelectorAll(%22div.Cb7Kte%22)];if(!a.length)return%20console.warn(%22No%20tiles%20found%22),void%20alert(%22\u274C%20No%20extension%20tiles%20found.%20Make%20sure%20you%20are%20on%20a%20Chrome%20Web%20Store%20listing%20page.%22);let%20c=a.map(b);c.sort((c,a)=%3Ec.isFeatured===a.isFeatured%3Fa.rating-c.rating:a.isFeatured-c.isFeatured),console.table(c.map(a=%3E({Title:a.title.substring(0,40),Rating:a.rating,Author:a.author.substring(0,30),Featured:a.isFeatured})));let%20e=a[0].parentNode;c.forEach(a=%3Ee.appendChild(a.tile)),console.log(`%25c✅%20Sorted%20${c.length}%20extensions%20by%20${d}.`,`color:green`),alert(`✅%20Done!%20Sorted%20${c.length}%20extensions%20by%20%22${d}%22.`)}const%20d=%22featured+rating%22;if(window._autoLoadMore)return%20clearInterval(window._autoLoadMore),delete%20window._autoLoadMore,void%20console.log(%22%25c\uD83D\uDED1%20Stopped%22,%22color:orange%22);console.log(`%25c🚀%20Auto-load%20started%20–%20will%20sort%20by%20${%22featured+rating%22}%20after%20loading%20all`,`color:green;font-weight:bold`);const%20e=[%22load%20more%22,%22show%20more%22,%22view%20more%22,%22more%22,%22see%20more%22,%22\u52A0\u8F7D\u66F4\u591A%22];let%20f=0;window._autoLoadMore=setInterval(()=%3E{let%20b=a();return%20b%3Fvoid(f=0,b.click(),console.log(%22\uD83D\uDDB1\uFE0F%20Clicked%20'Load%20more'%22)):(f++,void(4%3C=f%26%26(clearInterval(window._autoLoadMore),delete%20window._autoLoadMore,c())))},2e3)})()}();
 ```
 
 ### Option 2 – Custom sort (full script)
@@ -50,24 +50,18 @@ javascript: (function () {
   function extractDetails(tile) {
     let text = tile.innerText;
     let lines = text.split('\n').filter(l => l.trim().length > 0);
-
     let title = lines[0] || "";
-
-    // Find first decimal rating anywhere in the card
     let ratingMatch = text.match(/\b\d+\.\d+\b/);
     let rating = ratingMatch ? parseFloat(ratingMatch[0]) : 0;
-
     let authorMatch = text.match(/[Bb]y\s+(.+)/);
     let author = authorMatch ? authorMatch[1].trim() : "";
-
     let isFeatured = text.includes("Featured");
-
     return { title, rating, author, isFeatured, tile };
   }
   function sortAndLog() {
     console.log("🔁 Processing extensions...");
     let tiles = [...document.querySelectorAll('div.Cb7Kte')];
-    if (!tiles.length) { console.warn("No tiles found"); return; }
+    if (!tiles.length) { console.warn("No tiles found"); alert("❌ No extension tiles found. Make sure you are on a Chrome Web Store listing page."); return; }
     let extensions = tiles.map(extractDetails);
     if (SORT_BY === "featured+rating") {
       extensions.sort((a, b) => {
@@ -83,6 +77,8 @@ javascript: (function () {
     let container = tiles[0].parentNode;
     extensions.forEach(ext => container.appendChild(ext.tile));
     console.log(`%c✅ Sorted ${extensions.length} extensions by ${SORT_BY}.`, `color:green`);
+    // 🔔 NOTIFICATION – user alert
+    alert(`✅ Done! Sorted ${extensions.length} extensions by "${SORT_BY}".`);
   }
   window._autoLoadMore = setInterval(() => {
     let btn = findBtn();
